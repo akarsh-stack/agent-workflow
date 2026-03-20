@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design System ─────────────────────────────────────────────── */
+
+@layer base {
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        @apply bg-background text-text-primary font-sans;
+        overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-background;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-border rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-border-light;
+    }
+}
+
+@layer components {
+
+    /* Card */
+    .card {
+        @apply bg-surface border border-border rounded-card p-6;
+        transition: all 0.2s ease;
+    }
+
+    .card:hover {
+        @apply border-border-light;
+    }
+
+    /* Metric Card */
+    .metric-card {
+        @apply card relative overflow-hidden;
+    }
+
+    .metric-card::before {
+        content: '';
+        @apply absolute top-0 left-0 w-full h-[2px];
+        background: linear-gradient(90deg, var(--accent-color, #3B82F6), transparent);
+    }
+
+    /* Button */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-input font-medium text-sm transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-white hover:bg-primary-hover shadow-lg shadow-primary/20 hover:shadow-primary/40;
+    }
+
+    .btn-secondary {
+        @apply btn bg-surface-light text-text-primary border border-border hover:bg-surface-hover hover:border-border-light;
+    }
+
+    .btn-danger {
+        @apply btn bg-error/20 text-error border border-error/30 hover:bg-error/30;
+    }
+
+    .btn-ghost {
+        @apply btn bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-light;
+    }
+
+    .btn-icon {
+        @apply btn p-2 bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-light rounded-lg;
+    }
+
+    /* Input */
+    .input {
+        @apply w-full px-3 py-2 bg-surface-light border border-border rounded-input text-text-primary placeholder:text-text-muted text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all duration-200;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-pill text-xs font-medium;
+    }
+
+    .badge-success {
+        @apply badge bg-success-light text-success;
+    }
+
+    .badge-error {
+        @apply badge bg-error-light text-error;
+    }
+
+    .badge-warning {
+        @apply badge bg-warning-light text-warning;
+    }
+
+    .badge-running {
+        @apply badge bg-primary-light text-primary;
+    }
+
+    .badge-queued {
+        @apply badge bg-surface-light text-text-muted;
+    }
+
+    /* Table */
+    .table-container {
+        @apply w-full overflow-x-auto;
+    }
+
+    .table {
+        @apply w-full text-sm text-left;
+    }
+
+    .table thead {
+        @apply border-b border-border;
+    }
+
+    .table th {
+        @apply px-4 py-3 text-text-muted font-medium text-xs uppercase tracking-wider;
+    }
+
+    .table td {
+        @apply px-4 py-3 text-text-primary;
+    }
+
+    .table tbody tr {
+        @apply border-b border-border/50 hover:bg-surface-light/50 transition-colors cursor-pointer;
+    }
+
+    /* Sidebar */
+    .sidebar-link {
+        @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary text-sm font-medium transition-all duration-200 hover:bg-surface-light hover:text-text-primary;
+    }
+
+    .sidebar-link.active {
+        @apply bg-primary-light text-primary;
+    }
+
+    /* Skeleton loader */
+    .skeleton {
+        @apply animate-pulse bg-surface-light rounded;
+    }
+
+    /* Toast */
+    .toast {
+        @apply fixed top-4 right-4 z-50 p-4 rounded-card shadow-lg border animate-slide-in;
+        min-width: 300px;
+    }
+
+    .toast-success {
+        @apply toast bg-surface border-success/30 text-success;
+    }
+
+    .toast-error {
+        @apply toast bg-surface border-error/30 text-error;
+    }
+
+    /* Glassmorphism card */
+    .glass {
+        @apply bg-surface/60 backdrop-blur-xl border border-border/50 rounded-card;
+    }
+}
+
+/* ─── React Flow Custom Styles ─────────────────────────────────── */
+.react-flow__node {
+    border-radius: 8px !important;
+    border: 1px solid #2E2E52 !important;
+    background: #1A1A2E !important;
+    color: #F1F5F9 !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.2s ease !important;
+}
+
+.react-flow__node:hover {
+    box-shadow: 0 4px 30px rgba(59, 130, 246, 0.15) !important;
+    border-color: #3B82F6 !important;
+}
+
+.react-flow__node.selected {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+}
+
+.react-flow__edge-path {
+    stroke: #3B82F6 !important;
+    stroke-width: 2 !important;
+}
+
+.react-flow__handle {
+    width: 8px !important;
+    height: 8px !important;
+    background: #3B82F6 !important;
+    border: 2px solid #1A1A2E !important;
+}
+
+.react-flow__background {
+    background-color: #0F0F0F !important;
+}
+
+.react-flow__controls-button {
+    background: #1A1A2E !important;
+    border: 1px solid #2E2E52 !important;
+    color: #F1F5F9 !important;
+    fill: #F1F5F9 !important;
+}
+
+.react-flow__minimap {
+    background: #1A1A2E !important;
+    border: 1px solid #2E2E52 !important;
+    border-radius: 8px !important;
+}
+
+/* ─── Neural Network Animation ─────────────────────────────────── */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes drawLine {
+    0% {
+        stroke-dashoffset: 200;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.neural-node {
+    animation: float 3s ease-in-out infinite;
+}
+
+.neural-line {
+    stroke-dasharray: 200;
+    animation: drawLine 2s ease-in-out infinite;
+}
